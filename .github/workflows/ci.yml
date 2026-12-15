@@ -1,4 +1,4 @@
-name: Test
+name: CI
 on:
   push:
     branches: [main]
@@ -12,6 +12,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: npm install --ignore-scripts
-      - run: npm test || true
-      - run: npm run build || true
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: CLI responds
+        run: node dist/index.js --help > /dev/null
