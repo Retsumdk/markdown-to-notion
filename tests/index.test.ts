@@ -43,3 +43,15 @@ describe("parseMarkdownToBlocks", () => {
     ]);
   });
 });
+
+describe("constructor", () => {
+  test("refuses to build a client without a token", () => {
+    expect(() => new MarkdownToNotion("")).toThrow(/Notion integration token/);
+  });
+
+  test("builds with a token and exposes the conversion entry point", () => {
+    const converter = new MarkdownToNotion("secret_test_token");
+    expect(typeof converter.convert).toBe("function");
+    expect(typeof converter.notionToMarkdown).toBe("function");
+  });
+});

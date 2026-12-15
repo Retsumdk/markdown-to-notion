@@ -35,7 +35,7 @@ node dist/index.js --input path/to/markdown.md --output PARENT_PAGE_ID
 Code example:
 
 ```typescript
-import { MarkdownToNotion } from './src';
+import { MarkdownToNotion } from 'markdown-to-notion';
 
 const markdown = `# My Markdown
 ## Section
@@ -50,11 +50,13 @@ console.log('hello world');
 - list item 2
 `;
 
-const notionPage = await MarkdownToNotion.convert({
+// The token comes from your Notion integration: https://www.notion.so/my-integrations
+const converter = new MarkdownToNotion(process.env.NOTION_TOKEN!);
+const notionPage = await converter.convert({
     markdown: markdown,
-    notionToken: 'NOTION_TOKEN',
     parentPageId: '<parent_page_id>'
 });
+console.log(notionPage.id, notionPage.url);
 ```
 
 ## Notion Blocks Converted

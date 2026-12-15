@@ -1,7 +1,7 @@
 {
   "name": "markdown-to-notion",
   "version": "1.0.0",
-  "description": "Convert Markdown documents to Notion pages preserving formatting and structure",
+  "description": "Convert Markdown documents into Notion blocks and pages — headings, lists, code fences with language detection, quotes, images — plus the reverse.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
@@ -17,8 +17,9 @@
     "markdown",
     "notion",
     "converter",
-    "export",
-    "import"
+    "notion-api",
+    "cli",
+    "typescript"
   ],
   "author": "Retsumdk",
   "license": "MIT",
@@ -47,5 +48,18 @@
         }
       ]
     }
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Retsumdk/markdown-to-notion.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Retsumdk/markdown-to-notion/issues"
+  },
+  "homepage": "https://github.com/Retsumdk/markdown-to-notion#readme",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
 }

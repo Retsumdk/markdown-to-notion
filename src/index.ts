@@ -1,9 +1,9 @@
+#!/usr/bin/env node
 import { Client } from "@notionhq/client";
 import { NotionToMarkdown } from "notion-to-md";
 
 export interface ConvertOptions {
   markdown: string;
-  notionToken: string;
   parentPageId: string;
 }
 
@@ -17,6 +17,11 @@ export class MarkdownToNotion {
   private n2m: NotionToMarkdown;
 
   constructor(token: string) {
+    if (!token) {
+      throw new Error(
+        "a Notion integration token is required: new MarkdownToNotion(process.env.NOTION_TOKEN)"
+      );
+    }
     this.notion = new Client({ auth: token });
     this.n2m = new NotionToMarkdown({ notionClient: this.notion });
   }
@@ -217,7 +222,6 @@ async function main() {
   const converter = new MarkdownToNotion(token);
   const result = await converter.convert({
     markdown,
-    notionToken: token,
     parentPageId: outputPageId,
   });
 
