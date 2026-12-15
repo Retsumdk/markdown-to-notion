@@ -182,11 +182,26 @@ export class MarkdownToNotion {
   }
 }
 
+const USAGE = `markdown-to-notion — convert a Markdown file into a Notion page
+
+Usage:
+  markdown-to-notion --input <file.md> --output <page_id> [--token <notion_token>]
+
+Options:
+  --input   Path to the Markdown file to convert
+  --output  Notion page ID that will own the new child page
+  --token   Notion integration token (falls back to $NOTION_TOKEN)
+  -h, --help  Print this message`;
+
 /**
  * CLI interface
  */
-async function main() {
+async function main(): Promise<number> {
   const args = process.argv.slice(2);
+  if (args.includes("--help") || args.includes("-h")) {
+    console.log(USAGE);
+    return 0;
+  }
   let inputFile: string | undefined;
   let outputPageId: string | undefined;
   let notionToken: string | undefined;
@@ -205,15 +220,14 @@ async function main() {
   }
 
   if (!inputFile || !outputPageId) {
-    console.error("Usage: node index.js --input <file.md> --output <page_id> [--token <notion_token>]");
-    console.error("Or set NOTION_TOKEN environment variable");
-    process.exit(1);
+    console.error(USAGE);
+    return 1;
   }
 
   const token = notionToken || process.env.NOTION_TOKEN;
   if (!token) {
-    console.error("Error: Notion token required. Set NOTION_TOKEN env or use --token");
-    process.exit(1);
+    console.error("Error: a Notion token is required. Set NOTION_TOKEN or pass --token.");
+    return 1;
   }
 
   const fs = await import("fs");
@@ -228,8 +242,14 @@ async function main() {
   console.log("Page created successfully!");
   console.log(`Page ID: ${result.id}`);
   console.log(`Page URL: ${result.url}`);
+  return 0;
 }
 
 if (typeof require !== "undefined" && require.main === module) {
-  main().catch(console.error);
+  main()
+    .then((code) => process.exit(code))
+    .catch((error) => {
+      console.error(`Error: ${error instanceof Error ? error.message : String(error)}`);
+      process.exit(1);
+    });
 }
